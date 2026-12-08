@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_TEMPLATE_NOT_EXECUTABLE",
+  "study_id": "demo3-memory-injection",
+  "run_id": null,
+  "purpose": "exploratory",
+  "is_mock": true,
+  "preset": "stage1_core",
+  "protocol_version_and_hash": null,
+  "analysis_plan_version_and_hash": null,
+  "git_head": null,
+  "dirty_patch_path_and_hash": null,
+  "environment_path_and_hash": null,
+  "dataset_provenance": {
+    "dataset_id": "twin-2k-500",
+    "source_url": "https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500",
+    "hf_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+    "license": "CC BY 4.0",
+    "split_version": "twin2k500-split-v1",
+    "split_name": "pilot",
+    "n_participants": 30,
+    "n_items_per_participant": 16,
+    "leakage_checks_passed": null
+  },
+  "input_paths_and_hashes": [],
+  "planned_schedule_path_and_hash": null,
+  "requested_model_and_settings": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "thinking": "disabled",
+    "temperature": 0.0
+  },
+  "returned_model": null,
+  "order_seed": 20261208,
+  "donor_pairing_seed": 20261208,
+  "model_seed_if_supported": null,
+  "raw_output_directory": null,
+  "budget_and_stop_rules": {
+    "max_usd": 3.0,
+    "max_parse_failure_rate": 0.05,
+    "stop_on_auth_error": true
+  },
+  "split_exposure_status": "confirm_holdout_unexposed",
+  "authorization_reference": null,
+  "completed_at": null,
+  "known_deviations": []
+}
