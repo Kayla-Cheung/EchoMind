@@ -46,7 +46,11 @@ def read_table(path, cols):
         if not idcol or set(cols) - set(headers):
             raise ValueError(f'ID or required columns missing: {path.name}')
         records = {}
-        for row in reader:
+        for i, row in enumerate(reader):
+            values = [str(row[c] or '') for c in cols]
+            # The first CSV record may be a Qualtrics question-label row.
+            if i == 0 and all('shuffle #' in v.lower() for v in values):
+                continue
             pid = normalize(row[idcol])
             if pid is None:
                 continue
@@ -75,33 +79,61 @@ def score(args):
     if not cols or len(cols) != len(set(cols)):
         raise ValueError('Missing or duplicated mapped task columns')
     tables = {key: read_table(paths[key], cols) for key in ('human', 'llm', 'prior')}
-    human = tables['human']
-    eligible = [(pid,c,v) for pid,row in human.items() for c,v in row.items() if v is not None]
+    # Only QID198 encoding and strategy definition have been audited so far.
+    if args.qid != 'QID198' or len(cols) != 10:
+        raise ValueError('This diagnostic currently supports QID198 (ten card choices) only.')
+    codes = {'1', '2'}
+    invalid = {k: sum(v is not None and v not in codes for row in t.values() for v in row.values())
+               for k,t in tables.items()}
+    if any(invalid.values()):
+        raise ValueError(f'Unexpected nonmissing response codes after label-row exclusion: {invalid}')
+    # Published accuracy uses Waves 1-3 held-out answers as ground truth.
+    truth = tables['prior']
+    eligible = [(pid,c,v) for pid,row in truth.items() for c,v in row.items() if v in codes]
     if not eligible:
-        raise ValueError('No observed human answers')
-    allowed = {c: {v for _,k,v in eligible if c==k} for c in cols}
-    if any(len(v)!=2 for v in allowed.values()):
-        raise ValueError('Expected two observed response codes per item. Audit encoding and task first.')
-    result = {'status':'cached exact-match diagnostic; not verified published metric',
+        raise ValueError('No observed Waves 1-3 ground-truth answers')
+    result = {'status':'cached diagnostic; not verified published metric',
               'qid':args.qid, 'revision_requested':args.revision,
               'source_sha256':{k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in paths.items()},
-              'columns':cols,'response_codes':{c:sorted(v) for c,v in allowed.items()},
+              'columns':cols,'response_codes':sorted(codes),
               'row_counts':{k:len(t) for k,t in tables.items()},
-              'human_observed_n':len(eligible), 'conditions':{}}
-    for key in ('llm','prior'):
+              'ground_truth':'waves_1_3_held_out',
+              'ground_truth_observed_n':len(eligible),
+              'invalid_nonmissing_counts':invalid,
+              'conditions':{}}
+    for key in ('llm','human'):
         other = tables[key]
         pairs = [(pid,c,v,other.get(pid,{}).get(c)) for pid,c,v in eligible]
-        valid = [(pid,c,h,p) for pid,c,h,p in pairs if p in allowed[c]]
+        valid = [(pid,c,h,p) for pid,c,h,p in pairs if p in codes]
         correct = sum(h==p for _,_,h,p in valid)
         result['conditions'][key] = {'correct':correct,'valid_n':len(valid),
-            'missing_or_invalid_n':len(pairs)-len(valid),
+            'missing_n':len(pairs)-len(valid),
             'accuracy_valid_only':correct/len(valid) if valid else None,
             'accuracy_all_observed_human_items':correct/len(pairs),
             'per_item':{c:{'matched_n':sum(k==c for _,k,_,_ in valid),
                 'human_counts':dict(Counter(h for _,k,h,p in valid if k==c)),
                 'comparison_counts':dict(Counter(p for _,k,h,p in valid if k==c))} for c in cols}}
+    common = [(pid,c,h) for pid,c,h in eligible
+              if all(tables[k].get(pid,{}).get(c) in codes for k in ('llm','human'))]
+    result['common_item_sample'] = {'n':len(common),
+        'llm_correct':sum(tables['llm'][pid][c]==h for pid,c,h in common),
+        'retest_correct':sum(tables['human'][pid][c]==h for pid,c,h in common),
+        'always_1_correct':sum(h=='1' for pid,c,h in common)}
+    complete = [pid for pid in truth if all(
+        tables[k].get(pid,{}).get(c) in codes for k in ('prior','llm','human') for c in cols)]
+    def strategy(row):
+        n = sum(row[c]=='1' for c in cols)
+        return 'MAX' if n==10 else 'MATCH' if n==7 else 'OTHER'
+    result['strategy_common_complete_participants'] = len(complete)
+    result['strategy_counts'] = {k:dict(Counter(strategy(tables[k][pid]) for pid in complete))
+                                 for k in ('prior','human','llm')}
+    result['strategy_exact_agreement'] = {k:sum(strategy(truth[pid])==strategy(tables[k][pid]) for pid in complete)
+                                          for k in ('llm','human')}
     write_json(args.out,result)
-    print(json.dumps(result,indent=2))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('conditions','source_sha256')},indent=2))
+    for key,v in result['conditions'].items():
+        print(key, json.dumps({k:n for k,n in v.items() if k!='per_item'}))
+    print('Full diagnostic:',args.out)
 
 def walk_questions(node, block=None):
     if isinstance(node, list):
