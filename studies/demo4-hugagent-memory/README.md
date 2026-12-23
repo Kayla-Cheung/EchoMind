@@ -1,4 +1,17 @@
-# Demo 4 — HugAgent `top-k + reflection` Feasibility Pilot (`studies/demo4-hugagent-memory/`)
+# Demo 4 — HugAgent memory pilot
+
+## Pilot v2 results
+
+[Read the ten-condition report](../../reports/demo4-hugagent-pilot-v2/) · [View aggregate estimates and intervals](../../reports/demo4-hugagent-pilot-v2/contrasts.csv)
+
+The v2 pilot covered 18 participants and 4,300 valid predictions. The primary
+comparison held five retrieved excerpts fixed and varied the summary instructions.
+The 30-person confirmation sample remains unused.
+
+## Original six-condition design (v1)
+
+The protocol, implementation and commands below document the earlier feasibility
+study. Reproducing the ten-condition results requires the separate v2 pipeline.
 
 Isolated, fast-fail Stage 1 feasibility pilot testing whether **vector-space `top-k` selection (MMR + boundary contrast) combined with frozen, evidence-grounded reflection** improves individual-level belief dynamics prediction on **HugAgent** (Li et al., EMNLP 2026 Main Oral; `jajamoa/HugAgent`), where the original paper showed that both vanilla `top-5 RAG` (`51.90%`) and original `Generative Agents` (`58.22%`) underperformed `Full Context` (`58.96%`; human test–retest ceiling `85.66%`).
 

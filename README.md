@@ -8,6 +8,16 @@ agents reproduce matched human individuals, possess human psychological states,
 or predict clinical outcomes. Improving person-specific prediction on unseen
 tasks is a research goal, not a completed result.
 
+## Latest pilot results
+
+[**Demo 4 · Interview summaries and individual predictions**](reports/demo4-hugagent-pilot-v2/)
+
+In the 18-person HugAgent pilot, accuracy differed by **+2.02 percentage points**
+between interpretive and factual summaries with the same retrieved excerpts
+(95% CI −1.35 to +5.79). The result leaves the benefit of interpretation uncertain.
+The [pairwise analysis](reports/demo4-hugagent-pilot-v2/#when-two-people-give-the-same-answer)
+examines when a model predicts differences between people who gave the same answer.
+
 ## Start here
 
 For file locations, existing-data audits, new study design and daily operations,

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 400" width="1072" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Change in error for rating gaps when adding the full interview</title>
+  <desc id="desc">Full interview minus demographics alone. Pair-weighted error rose by 0.040 overall, rose by 0.581 on tied human ratings, and fell by 0.314 on unequal ratings. Only the tied group interval excludes zero. All intervals are unadjusted.</desc>
+  <rect width="1072" height="400" fill="#f7f9fc" rx="16"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#182940">
+    <text x="26" y="39" font-size="24" font-weight="bold">How the full interview changed gap error</text>
+    <text x="26" y="68" font-size="16" fill="#475b71">Full interview (B) minus demographics alone (A)  ·  18 participants  ·  Exploratory analysis</text>
+    <rect x="16" y="119" width="1040" height="65" rx="7" fill="#e6edf5"/>
+    <g font-size="15" font-weight="bold">
+      <text x="29" y="108">Human ratings</text>
+      <text x="268" y="108" fill="#00695d">← Less error</text>
+      <text x="736" y="108" text-anchor="end" fill="#a54112">More error →</text>
+      <text x="769" y="108">Estimate [95% interval]</text>
+    </g>
+    <line x1="268" x2="268" y1="119" y2="324" stroke="#c7d4e1" stroke-width="1"/>
+    <text x="268" y="345" font-size="15" text-anchor="middle" fill="#374e65">−0.8</text>
+    <line x1="372" x2="372" y1="119" y2="324" stroke="#c7d4e1" stroke-width="1"/>
+    <text x="372" y="345" font-size="15" text-anchor="middle" fill="#374e65">−0.4</text>
+    <line x1="476" x2="476" y1="119" y2="324" stroke="#67798b" stroke-width="2"/>
+    <text x="476" y="345" font-size="15" text-anchor="middle" fill="#374e65">0</text>
+    <line x1="580" x2="580" y1="119" y2="324" stroke="#c7d4e1" stroke-width="1"/>
+    <text x="580" y="345" font-size="15" text-anchor="middle" fill="#374e65">+0.4</text>
+    <line x1="684" x2="684" y1="119" y2="324" stroke="#c7d4e1" stroke-width="1"/>
+    <text x="684" y="345" font-size="15" text-anchor="middle" fill="#374e65">+0.8</text>
+    <g>
+      <text x="29" y="149" font-size="18" font-weight="bold">All pairs</text>
+      <text x="29" y="170" font-size="15" fill="#475b71">1,363 pairs</text>
+      <path d="M412.56 152 H554 M412.56 145 v14 M554 145 v14" fill="none" stroke="#254d83" stroke-width="3.5"/>
+      <circle cx="486.4" cy="152" r="8" fill="#254d83" stroke="#fff" stroke-width="2"/>
+      <text x="769" y="158" font-size="17" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="bold" fill="#254d83">+0.040</tspan> [−0.244, +0.300]</text>
+    </g>
+    <g>
+      <text x="29" y="218" font-size="18" font-weight="bold">Tied ratings</text>
+      <text x="29" y="239" font-size="15" fill="#475b71">539 pairs</text>
+      <path d="M573.5 221 H686.6 M573.5 214 v14 M686.6 214 v14" fill="none" stroke="#b44b15" stroke-width="3.5"/>
+      <circle cx="627.06" cy="221" r="8" fill="#b44b15" stroke="#fff" stroke-width="2"/>
+      <text x="769" y="227" font-size="17" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="bold" fill="#b44b15">+0.581</tspan> [+0.375, +0.810]</text>
+    </g>
+    <g>
+      <text x="29" y="287" font-size="18" font-weight="bold">Unequal ratings</text>
+      <text x="29" y="308" font-size="15" fill="#475b71">824 pairs</text>
+      <path d="M290.62 290 H497.32 M290.62 283 v14 M497.32 283 v14" fill="none" stroke="#007369" stroke-width="3.5"/>
+      <circle cx="394.36" cy="290" r="8" fill="#007369" stroke="#fff" stroke-width="2"/>
+      <text x="769" y="296" font-size="17" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="bold" fill="#007369">−0.314</tspan> [−0.713, +0.082]</text>
+    </g>
+    <path d="M26 358 H1046" stroke="#ced9e5"/>
+    <text x="26" y="383" font-size="15" fill="#475b71">Tolerance units  ·  Equal weight per pair  ·  5,000 paired bootstrap samples of participants  ·  Unadjusted intervals</text>
+  </g>
+</svg>
