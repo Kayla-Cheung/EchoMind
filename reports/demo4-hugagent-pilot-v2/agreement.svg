@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="288" viewBox="0 0 920 288" role="img" aria-labelledby="title desc">
+  <title id="title">Predicted gaps for people who gave the same rating</title>
+  <desc id="desc">Among 539 pairs with identical ratings, the share with different predictions rose from 46.8% to 69.4% when the model received the full interview. Gaps larger than one tolerance unit rose from 9.6% to 32.5%.</desc>
+  <rect width="920" height="288" rx="14" fill="#f5f7fa"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#172f42">
+    <text x="23" y="35" font-size="21" font-weight="bold">Predictions for 539 pairs with identical ratings</text>
+    <g font-size="16">
+      <rect x="24" y="55" width="16" height="16" rx="3" fill="#356390"/>
+      <text x="49" y="69">Demographics only</text>
+      <rect x="245" y="55" width="16" height="16" rx="3" fill="#b34719"/>
+      <text x="270" y="69">Demographics and full interview</text>
+    </g>
+    <g font-size="15" fill="#475e72" text-anchor="middle">
+      <path d="M245 89V246" stroke="#94aabd"/>
+      <text x="245" y="269">0%</text>
+      <path d="M400 89V246" stroke="#d9e2e9"/>
+      <text x="400" y="269">25%</text>
+      <path d="M555 89V246" stroke="#d9e2e9"/>
+      <text x="555" y="269">50%</text>
+      <path d="M710 89V246" stroke="#d9e2e9"/>
+      <text x="710" y="269">75%</text>
+      <path d="M865 89V246" stroke="#d9e2e9"/>
+      <text x="865" y="269">100%</text>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="24" y="130">Any difference</text>
+      <text x="24" y="201">More than one</text>
+      <text x="24" y="224">tolerance unit</text>
+    </g>
+    <path d="M24 166H894" stroke="#d9e2e9"/>
+    <g font-size="18" font-weight="bold">
+      <rect x="245" y="98" width="290.16" height="22" rx="3" fill="#356390"/>
+      <text x="546.16" y="116" fill="#274d72">46.8%</text>
+      <rect x="245" y="129" width="430.28" height="22" rx="3" fill="#b34719"/>
+      <text x="686.28" y="147" fill="#98370e">69.4%</text>
+      <rect x="245" y="181" width="59.52" height="22" rx="3" fill="#356390"/>
+      <text x="315.52" y="199" fill="#274d72">9.6%</text>
+      <rect x="245" y="212" width="201.5" height="22" rx="3" fill="#b34719"/>
+      <text x="457.5" y="230" fill="#98370e">32.5%</text>
+    </g>
+  </g>
+</svg>
