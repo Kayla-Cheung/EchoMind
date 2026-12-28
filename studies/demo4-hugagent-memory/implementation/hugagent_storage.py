@@ -77,7 +77,7 @@ class HugAgentStore:
         self.db_path = Path(db_path)
         self.readonly = readonly
         if readonly:
-            uri = f"file:{self.db_path.resolve().as_posix()}?mode=ro"
+            uri = self.db_path.resolve().as_uri() + "?mode=ro"
             self.conn = sqlite3.connect(uri, uri=True)
         else:
             self.db_path.parent.mkdir(parents=True, exist_ok=True)

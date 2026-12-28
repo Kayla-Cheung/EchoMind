@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -272,6 +273,19 @@ class Demo4HugAgentTests(unittest.TestCase):
         self.assertAlmostEqual(scored["overall"]["bdu_acc"], 66.67, places=2)
         self.assertAlmostEqual(scored["overall"]["bdu_mae"], (0.0 + 0.5 + 6.0) / 3.0, places=4)
         self.assertAlmostEqual(scored["overall"]["bdu_dir_acc"], 100.0, places=2)
+
+    def test_readonly_store_escapes_uri_characters(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "example #1 %20" / "pilot.sqlite3"
+            with hs.HugAgentStore(path) as writer:
+                writer.conn.execute("CREATE TABLE example (value INTEGER)")
+                writer.conn.execute("INSERT INTO example VALUES (7)")
+                writer.conn.commit()
+            with hs.HugAgentStore(path, readonly=True) as reader:
+                row = reader.conn.execute("SELECT value FROM example").fetchone()
+                self.assertEqual(row[0], 7)
+                with self.assertRaisesRegex(sqlite3.OperationalError, "readonly"):
+                    reader.conn.execute("DELETE FROM example")
 
     def test_mock_live_sqlite_isolation_and_end_to_end_mock_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as td:
