@@ -21,14 +21,18 @@ class AcquisitionHTTPTests(unittest.TestCase):
     def test_restart_exports_and_legacy_isolation(self):
         with tempfile.TemporaryDirectory() as folder:
             database=Path(folder)/'only-test.sqlite3'
-            with socket.socket() as sock:
-                sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+            port = None
             opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
             def api(path,data=None,raw=False):
                 request=urllib.request.Request(f'http://127.0.0.1:{port}'+path,data=None if data is None else json.dumps(data).encode(),headers={'Content-Type':'application/json'})
                 with opener.open(request,timeout=8) as response:text=response.read().decode('utf-8-sig')
                 return text if raw else json.loads(text)
             def start():
+                nonlocal port
+                # Persistence depends on the database. The last port can still be in TIME_WAIT.
+                with socket.socket() as sock:
+                    sock.bind(('127.0.0.1', 0))
+                    port = sock.getsockname()[1]
                 child=subprocess.Popen([sys.executable,str(ROOT/'server.py'),'--offline','--port',str(port)],cwd=folder,
                     env={**os.environ,'ECHOMIND_OFFLINE':'1','ECHOMIND_PILOT_DB':str(database),
                          'SOS_PILOT_DB':str(Path(folder)/'must-not-create.sqlite3')},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

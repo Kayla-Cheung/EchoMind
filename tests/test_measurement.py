@@ -197,14 +197,18 @@ class MeasurementTests(unittest.TestCase):
 class MeasurementHTTP(unittest.TestCase):
     def test_preview_run_export_and_restart(self):
         with tempfile.TemporaryDirectory() as folder:
-            with socket.socket() as sock:
-                sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+            port = None
             opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
             def api(path,data=None,raw=False):
                 r=urllib.request.Request(f'http://127.0.0.1:{port}'+path,data=None if data is None else json.dumps(data).encode(),headers={'Content-Type':'application/json'})
                 with opener.open(r,timeout=5) as response: text=response.read().decode('utf-8-sig')
                 return text if raw else json.loads(text)
             def start():
+                nonlocal port
+                # Persistence depends on the database. The last port can still be in TIME_WAIT.
+                with socket.socket() as sock:
+                    sock.bind(('127.0.0.1', 0))
+                    port = sock.getsockname()[1]
                 proc=subprocess.Popen([sys.executable,str(ROOT/'server.py'),'--offline','--port',str(port)],cwd=folder,
                     env={**os.environ,'ECHOMIND_OFFLINE':'1','ECHOMIND_PILOT_DB':str(Path(folder)/'temp.sqlite3')},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 for _ in range(80):
