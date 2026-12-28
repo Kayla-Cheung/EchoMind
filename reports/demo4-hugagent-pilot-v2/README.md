@@ -27,9 +27,9 @@ If two people both chose **4** on a five-point scale, predictions of **3 and 5**
 
 ## Two results to test again
 
-- **Summary alone.** The interpretive summary alone reached **66.47%** accuracy, 4.20 pp above the full interview. We selected this comparison after seeing the results. A factual summary alone remains untested.
+- **Summary alone.** The interpretive summary alone reached **66.47%** accuracy, 4.20 pp above the full interview. We selected this comparison after seeing the results. The ten-condition run omitted the factual-summary-only condition. A [later addendum](review.md#why-two-prediction-counts-appear) is tracked separately.
 - **Excerpt selection.** Selecting excerpts for both relevance and diversity, compared with relevance alone, yielded **2.1 pp** overall and **0.07 pp** among the 12 participants added after the first six.
 
 Accuracy weights participants equally. Intervals are unadjusted. The 30-person confirmation sample remains unused.
 
-[Methods and detailed results](analysis.md) · [35 estimates and intervals (CSV)](contrasts.csv) · [Study history](../../studies/demo4-hugagent-memory/decision-log.md)
+[Step-by-step review](review.md) · [Methods and detailed results](analysis.md) · [35 estimates and intervals (CSV)](contrasts.csv) · [Study history](../../studies/demo4-hugagent-memory/decision-log.md)

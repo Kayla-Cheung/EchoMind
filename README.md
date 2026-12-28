@@ -18,6 +18,8 @@ between interpretive and factual summaries with the same retrieved excerpts
 The [pairwise analysis](reports/demo4-hugagent-pilot-v2/#when-two-people-give-the-same-answer)
 examines when a model predicts differences between people who gave the same answer.
 
+[Review the pilot step by step](reports/demo4-hugagent-pilot-v2/review.md) · Study design, prediction counts, fictional scoring examples and offline checks.
+
 ## Start here
 
 For file locations, existing-data audits, new study design and daily operations,

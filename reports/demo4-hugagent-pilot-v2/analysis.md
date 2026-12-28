@@ -125,8 +125,9 @@ and may overstate performance because we selected G using the same data.
 | G − E0, removing the five excerpts | +2.66 [−1.69, +6.44] | −0.057 [−0.132, +0.021] |
 
 The accuracy interval for G − E0 includes zero. These data leave open whether adding excerpts helps or hurts.
-Without a factual-summary-only condition, we cannot separate the effect of
-compressing the interview from the effect of interpreting it.
+The ten conditions lacked a factual-summary-only arm, so this comparison cannot
+separate compression from interpretation. See the [review guide](review.md#why-two-prediction-counts-appear)
+for the scope of the separate addendum.
 
 ## How to read the results
 
